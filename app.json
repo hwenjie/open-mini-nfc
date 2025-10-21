@@ -1,0 +1,40 @@
+{
+  "pages": [
+    "pages/nfc-read/nfc-read",
+    "pages/nfc-write/nfc-write"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#fff",
+    "navigationBarTitleText": "NFC工具",
+    "navigationBarTextStyle": "black"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#3cc51f",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/nfc-read/nfc-read",
+        "iconPath": "images/nfc-read.png",
+        "selectedIconPath": "images/nfc-read-active.png",
+        "text": "读取NFC"
+      },
+      {
+        "pagePath": "pages/nfc-write/nfc-write",
+        "iconPath": "images/nfc-write.png",
+        "selectedIconPath": "images/nfc-write-active.png",
+        "text": "写入NFC"
+      }
+    ]
+  },
+  "permission": {
+    "scope.nfc": {
+      "desc": "用于读取和写入NFC标签"
+    }
+  },
+  "requiredBackgroundModes": ["nfc"],
+  "style": "v2",
+  "sitemapLocation": "sitemap.json"
+}

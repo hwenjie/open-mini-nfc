@@ -1,0 +1,110 @@
+<!--pages/nfc-write/nfc-write.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">NFC标签写入</text>
+    <text class="subtitle">输入小程序URL Scheme并写入NFC标签</text>
+  </view>
+
+  <!-- 输入区域 -->
+  <view class="input-section">
+    <view class="input-card">
+      <view class="input-header">
+        <text class="input-title">URL Scheme</text>
+        <button class="example-btn" bindtap="onGetExample" size="mini">示例</button>
+      </view>
+      
+      <textarea 
+        class="scheme-input"
+        placeholder="请输入微信小程序的URL Scheme，例如：weixin://dl/business/?t=*TICKET*"
+        value="{{urlScheme}}"
+        bindinput="onInputChange"
+        maxlength="500"
+        auto-height
+      ></textarea>
+      
+      <view class="input-footer">
+        <text class="char-count">{{urlScheme.length}}/500</text>
+        <button class="clear-btn" bindtap="onClear" size="mini" wx:if="{{urlScheme.length > 0}}">清空</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 验证结果区域 -->
+  <view class="validation-section" wx:if="{{urlScheme}}">
+    <view class="validation-card">
+      <view class="validation-item">
+        <text class="validation-label">格式验证:</text>
+        <text class="validation-value {{isValidScheme ? 'valid' : 'invalid'}}">
+          {{isValidScheme ? '✓ 格式正确' : '✗ 格式错误'}}
+        </text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 控制按钮区域 -->
+  <view class="control-section">
+    <button 
+      class="write-btn start-btn"
+      bindtap="onStartWrite"
+      disabled="{{!urlScheme || !isValidScheme || isWriting}}"
+    >
+      {{isWriting ? '正在写入...' : '开始写入'}}
+    </button>
+    
+    <button 
+      class="write-btn stop-btn"
+      bindtap="onStopWrite"
+      disabled="{{!isWriting}}"
+      wx:if="{{isWriting}}"
+    >
+      停止写入
+    </button>
+  </view>
+
+  <!-- 状态显示区域 -->
+  <view class="status-section" wx:if="{{isWriting}}">
+    <view class="status-card">
+      <text class="status-title">正在写入...</text>
+      <text class="status-text">请将NFC标签贴近手机背面NFC感应区域</text>
+    </view>
+  </view>
+
+  <!-- 成功提示区域 -->
+  <view class="success-section" wx:if="{{successMessage}}">
+    <view class="success-card">
+      <text class="success-title">写入成功</text>
+      <text class="success-text">{{successMessage}}</text>
+    </view>
+  </view>
+
+  <!-- 错误信息区域 -->
+  <view class="error-section" wx:if="{{errorMessage}}">
+    <view class="error-card">
+      <text class="error-title">错误信息</text>
+      <text class="error-text">{{errorMessage}}</text>
+    </view>
+  </view>
+
+  <!-- 使用说明区域 -->
+  <view class="tips-section">
+    <view class="tips-card">
+      <text class="tips-title">使用说明</text>
+      <text class="tips-text">• 确保手机NFC功能已开启</text>
+      <text class="tips-text">• 需要可写入的NDEF格式NFC标签</text>
+      <text class="tips-text">• URL Scheme必须是微信小程序的格式</text>
+      <text class="tips-text">• 写入成功后，可以用该标签直接打开小程序</text>
+      <text class="tips-text">• 写入过程中请保持标签稳定，不要移动</text>
+    </view>
+  </view>
+
+  <!-- 格式示例区域 -->
+  <view class="format-section">
+    <view class="format-card">
+      <text class="format-title">URL Scheme格式说明</text>
+      <text class="format-text">微信小程序URL Scheme格式：</text>
+      <text class="format-example">weixin://dl/business/?t=*TICKET*</text>
+      <text class="format-text">其中*TICKET*需要替换为实际的小程序ticket</text>
+    </view>
+  </view>
+</view>

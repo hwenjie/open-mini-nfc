@@ -1,0 +1,294 @@
+/* pages/nfc-write/nfc-write.wxss */
+/* 统一容器样式 - 简洁明了 */
+.container {
+  padding: 30rpx;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 标题区域 */
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+  background-color: white;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 输入区域 */
+.input-section {
+  margin-bottom: 30rpx;
+  width: 100%;
+}
+
+.input-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.input-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+}
+
+.input-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.example-btn {
+  background-color: #3cc51f;
+  color: white;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+.scheme-input {
+  width: 100%;
+  min-height: 200rpx;
+  padding: 20rpx;
+  border: 2rpx solid #e0e0e0;
+  border-radius: 8rpx;
+  font-size: 26rpx;
+  line-height: 1.5;
+  background-color: white;
+  box-sizing: border-box;
+}
+
+.scheme-input:focus {
+  border-color: #f093fb;
+  outline: none;
+  box-shadow: 0 0 0 2rpx rgba(240, 147, 251, 0.2);
+}
+
+.input-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: 15rpx;
+}
+
+.char-count {
+  font-size: 22rpx;
+  color: #999;
+}
+
+.clear-btn {
+  background-color: #f44336;
+  color: white;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+}
+
+/* 验证区域 */
+.validation-section {
+  margin-bottom: 30rpx;
+}
+
+.validation-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.validation-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15rpx;
+}
+
+.validation-item:last-child {
+  margin-bottom: 0;
+}
+
+.validation-label {
+  font-size: 26rpx;
+  color: #666;
+}
+
+.validation-value {
+  font-size: 24rpx;
+  font-weight: 600;
+  padding: 6rpx 12rpx;
+  border-radius: 16rpx;
+}
+
+.validation-value.valid {
+  background-color: #e8f5e8;
+  color: #3cc51f;
+}
+
+.validation-value.invalid {
+  background-color: #ffe8e8;
+  color: #e64340;
+}
+
+/* 控制按钮区域 */
+.control-section {
+  margin-bottom: 30rpx;
+  text-align: center;
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.write-btn {
+  min-width: 200rpx;
+  height: 84rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.write-btn.start-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.write-btn.start-btn[disabled] {
+  background-color: #CCCCCC;
+  color: #666;
+}
+
+.write-btn.stop-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.write-btn.stop-btn[disabled] {
+  background-color: #CCCCCC;
+  color: #666;
+}
+
+/* 状态卡片 */
+.status-section, .success-section, .error-section {
+  margin-bottom: 30rpx;
+}
+
+.status-card, .success-card, .error-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.status-title, .success-title, .error-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.status-title {
+  color: #3cc51f;
+}
+
+.success-title {
+  color: #3cc51f;
+}
+
+.error-title {
+  color: #e64340;
+}
+
+.status-text, .success-text, .error-text {
+  font-size: 26rpx;
+  line-height: 1.5;
+}
+
+.status-text {
+  color: #666;
+}
+
+.success-text {
+  color: #3cc51f;
+}
+
+.error-text {
+  color: #e64340;
+}
+
+/* 提示区域 */
+.tips-section, .format-section {
+  margin-bottom: 30rpx;
+}
+
+.tips-card, .format-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.tips-title, .format-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tips-text, .format-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.8;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.tips-text:last-child, .format-text:last-child {
+  margin-bottom: 0;
+}
+
+.format-example {
+  font-size: 24rpx;
+  color: #3cc51f;
+  font-weight: 600;
+  background-color: #f0f9f0;
+  padding: 10rpx 15rpx;
+  border-radius: 6rpx;
+  display: block;
+  margin: 15rpx 0;
+  word-break: break-all;
+}

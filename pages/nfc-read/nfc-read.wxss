@@ -1,0 +1,261 @@
+/* pages/nfc-read/nfc-read.wxss */
+/* 统一容器样式 - 简洁明了 */
+.container {
+  padding: 30rpx;
+  background-color: #f8f8f8;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+/* 标题区域 */
+.header {
+  text-align: center;
+  margin-bottom: 30rpx;
+  padding: 30rpx;
+  background-color: white;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.subtitle {
+  font-size: 26rpx;
+  color: #666;
+  line-height: 1.5;
+}
+
+/* 状态显示区域 */
+.status-section {
+  margin-bottom: 30rpx;
+  width: 100%;
+}
+
+.status-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: white;
+  padding: 25rpx 30rpx;
+  border-radius: 12rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+}
+
+.status-label {
+  font-size: 28rpx;
+  color: #555;
+  font-weight: 500;
+}
+
+.status-value {
+  font-size: 28rpx;
+  font-weight: 600;
+  padding: 6rpx 16rpx;
+  border-radius: 16rpx;
+}
+
+.status-value.reading {
+  color: #fff;
+  background-color: #4CAF50;
+}
+
+.status-value.stopped {
+  color: #fff;
+  background-color: #9E9E9E;
+}
+
+/* 控制按钮区域 */
+.control-section {
+  margin-bottom: 30rpx;
+  text-align: center;
+  display: flex;
+  gap: 20rpx;
+  justify-content: center;
+}
+
+.control-btn {
+  min-width: 200rpx;
+  height: 84rpx;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+  font-weight: 600;
+  border: none;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.start-btn {
+  background-color: #4CAF50;
+  color: white;
+}
+
+.start-btn[disabled] {
+  background-color: #CCCCCC;
+  color: #666;
+}
+
+.stop-btn {
+  background-color: #f44336;
+  color: white;
+}
+
+.stop-btn[disabled] {
+  background-color: #CCCCCC;
+  color: #666;
+}
+
+/* 信息卡片样式 - 统一宽度和样式 */
+.info-section, .error-section, .tips-section {
+  margin-bottom: 30rpx;
+  width: 100%;
+}
+
+.info-card, .details-card, .error-card, .tips-card {
+  background-color: white;
+  border-radius: 12rpx;
+  padding: 30rpx;
+  margin-bottom: 20rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.08);
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 卡片头部 */
+.card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20rpx;
+  padding-bottom: 15rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.card-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 支持状态标签 */
+.support-badge {
+  padding: 6rpx 12rpx;
+  border-radius: 16rpx;
+  font-size: 22rpx;
+  font-weight: 600;
+}
+
+.support-badge.supported {
+  background-color: #e8f5e8;
+  color: #3cc51f;
+}
+
+.support-badge.not-supported {
+  background-color: #ffe8e8;
+  color: #e64340;
+}
+
+/* 信息项样式 */
+.info-item {
+  margin-bottom: 20rpx;
+}
+
+.info-item:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  font-size: 26rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.info-value {
+  font-size: 26rpx;
+  color: #333;
+  word-break: break-all;
+  line-height: 1.5;
+}
+
+/* URL Scheme容器 */
+.scheme-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #f8f8f8;
+  padding: 15rpx;
+  border-radius: 8rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.scheme-text {
+  flex: 1;
+  font-size: 24rpx;
+  color: #333;
+  word-break: break-all;
+  margin-right: 15rpx;
+  line-height: 1.4;
+}
+
+.copy-btn {
+  background-color: #3cc51f;
+  color: white;
+  border-radius: 6rpx;
+  font-size: 22rpx;
+  min-width: 80rpx;
+}
+
+/* 详细信息文本 */
+.details-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.6;
+  white-space: pre-line;
+}
+
+/* 错误信息样式 */
+.error-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #e64340;
+  display: block;
+  margin-bottom: 10rpx;
+}
+
+.error-text {
+  font-size: 26rpx;
+  color: #e64340;
+  line-height: 1.5;
+}
+
+/* 提示信息样式 */
+.tips-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+  display: block;
+  margin-bottom: 15rpx;
+  padding-bottom: 10rpx;
+  border-bottom: 1rpx solid #eee;
+}
+
+.tips-text {
+  font-size: 24rpx;
+  color: #666;
+  line-height: 1.8;
+  display: block;
+  margin-bottom: 8rpx;
+}
+
+.tips-text:last-child {
+  margin-bottom: 0;
+}

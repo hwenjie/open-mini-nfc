@@ -1,0 +1,95 @@
+<!--pages/nfc-read/nfc-read.wxml-->
+<view class="container">
+  <!-- 标题区域 -->
+  <view class="header">
+    <text class="title">NFC 读取</text>
+    <text class="subtitle">将NFC标签靠近设备，即可读取其中的URL Scheme</text>
+  </view>
+
+  <!-- 状态显示区域 -->
+  <view class="status-section">
+    <view class="status-item">
+      <text class="status-label">NFC 状态:</text>
+      <text class="status-value {{isReading ? 'reading' : 'stopped'}}">{{isReading ? '读取中' : '已停止'}}</text>
+    </view>
+  </view>
+
+  <!-- 控制按钮区域 -->
+  <view class="control-section">
+    <button 
+      class="control-btn start-btn"
+      bindtap="onStartRead"
+      disabled="{{isReading}}"
+    >
+      {{isReading ? '正在读取...' : '开始读取'}}
+    </button>
+    
+    <button 
+      class="control-btn stop-btn"
+      bindtap="onStopRead"
+      disabled="{{!isReading}}"
+      wx:if="{{isReading}}"
+    >
+      停止读取
+    </button>
+  </view>
+
+  <!-- NFC信息区域 -->
+  <view class="info-section" wx:if="{{tagInfo.tagType}}">
+    <view class="info-card">
+      <view class="card-header">
+        <text class="card-title">标签信息</text>
+        <view class="support-badge {{tagInfo.isMiniProgramSupported ? 'supported' : 'not-supported'}}">
+          {{tagInfo.isMiniProgramSupported ? '支持小程序' : '不支持小程序'}}
+        </view>
+      </view>
+      <view class="info-item">
+        <text class="info-label">标签类型:</text>
+        <text class="info-value">{{tagInfo.tagType}}</text>
+      </view>
+      <view class="info-item" wx:if="{{tagInfo.techs.length > 0}}">
+        <text class="info-label">技术类型:</text>
+        <text class="info-value">{{tagInfo.techs.join(', ')}}</text>
+      </view>
+      <view class="info-item">
+        <text class="info-label">内容信息:</text>
+        <text class="info-value">{{tagInfo.content}}</text>
+      </view>
+      <view class="info-item" wx:if="{{tagInfo.urlScheme}}">
+        <text class="info-label">URL Scheme:</text>
+        <view class="scheme-container">
+          <text class="scheme-text">{{tagInfo.urlScheme}}</text>
+          <button class="copy-btn" bindtap="onCopyScheme" size="mini">复制</button>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="info-section" wx:if="{{tagInfo.details}}">
+    <view class="details-card">
+      <view class="card-header">
+        <text class="card-title">详细信息</text>
+      </view>
+      <text class="details-text">{{tagInfo.details}}</text>
+    </view>
+  </view>
+
+  <!-- 错误信息区域 -->
+  <view class="error-section" wx:if="{{errorMessage}}">
+    <view class="error-card">
+      <text class="error-title">错误信息</text>
+      <text class="error-text">{{errorMessage}}</text>
+    </view>
+  </view>
+
+  <!-- 使用提示区域 -->
+  <view class="tips-section">
+    <view class="tips-card">
+      <text class="tips-title">使用提示</text>
+      <text class="tips-text">• 请确保您的设备支持NFC功能</text>
+      <text class="tips-text">• 将NFC标签靠近设备背部中央位置</text>
+      <text class="tips-text">• 确保NFC标签没有被遮挡或损坏</text>
+      <text class="tips-text">• 若读取失败，请尝试调整标签位置或重新开始</text>
+    </view>
+  </view>
+</view>
